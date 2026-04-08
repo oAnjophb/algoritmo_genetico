@@ -87,13 +87,11 @@ def executar_uma_rodada(
             fit_filho = fitness_contado(filho)
             nova_populacao.append(filho)
             nova_fitness.append(fit_filho)
-            
-            # Atualiza o melhor global caso o filho seja o novo campeão
+    
             if fit_filho < melhor_fit:
                 melhor_fit = fit_filho
                 melhor_ind = filho
             
-            # Condição de parada antecipada: achou a solução
             if melhor_fit <= (meta + tolerancia):
                 return melhor_fit, melhor_ind, nfe, geracoes_executadas, True
 
@@ -103,12 +101,11 @@ def executar_uma_rodada(
 
     return melhor_fit, melhor_ind, nfe, geracoes_executadas, False
 
-# (Abaixo disso, mantém-se a função executar_experimento como estava antes)
 
 def executar_experimento(
     nome_problema: str, limite_min: float, limite_max: float, funcao_fitness: Callable[[list[float]], float],
     tamanho_populacao: int, numero_de_geracoes: int, meta: float, tolerancia: float, numero_execucoes: int,
-    funcao_mutacao: Callable[[list[float]], list[float]] # <--- Repassa para a rodada
+    funcao_mutacao: Callable[[list[float]], list[float]] 
 ) -> None:
     sucessos, soma_nfe, soma_nfe_sucesso = 0, 0, 0
     melhor_global_fitness = float("inf")

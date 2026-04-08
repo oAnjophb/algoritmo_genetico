@@ -10,7 +10,6 @@ def executar_ag_1_bohachevsky():
         funcao_fitness=calcular_fitness_boha,
         tamanho_populacao=200, numero_de_geracoes=50,
         meta=0.0, tolerancia=0.01, numero_execucoes=30,
-        # Injetamos a mutação simples com os parâmetros específicos
         funcao_mutacao=lambda c: sofrer_mutacao_simples(c, LIMITE_MIN_boha, LIMITE_MAX_boha, taxa_mutacao=0.50)
     )
 
